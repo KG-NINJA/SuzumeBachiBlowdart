@@ -1,6 +1,6 @@
 # Phase 2 - Complete Pipeline Report
 
-**Execution Date:** Mon Aug 17 04:29:53 UTC 2026
+**Execution Date:** Mon Dec  7 14:21:39 UTC 2026
 
 ## Pipeline Status
 - ✅ Feature Analysis
@@ -46,30 +46,30 @@ Name: importance, dtype: float64
 
 ### Step 2 - XGBoost Tuning
 ```
-    Training set: (100, 72)
-    Starting grid search...
-    ✓ Best params: {'colsample_bytree': 0.8, 'learning_rate': 0.01, 'max_depth': 3, 'subsample': 0.8}
-    ✓ CV Score: 1.0000
-    ✓ Test Accuracy: 1.0000
-    ✓ Improvement: +0.4000
+    Train/validation/test: (80, 71) / (20, 71) / (25, 71)
+    Starting time-series grid search...
+    ✓ Best params: {'colsample_bytree': 0.8, 'learning_rate': 0.03, 'max_depth': 3, 'min_child_weight': 3, 'reg_alpha': 0.0, 'reg_lambda': 1.0, 'subsample': 0.8, 'n_estimators': 85}
+    ✓ CV Score: 0.6167
+    ✓ Train/validation/test: 0.8625 / 0.6000 / 0.3600
+    ✓ Overfitting gap: +0.5025
 
 ======================================================================
 TUNING RESULTS SUMMARY
 ======================================================================
-  ticker                                                                         best_params  best_cv_score  train_accuracy  test_accuracy  improvement
-0   NVDA  {'colsample_bytree': 0.8, 'learning_rate': 0.01, 'max_depth': 3, 'subsample': 0.8}            1.0             1.0            1.0          0.4
-1   AAPL  {'colsample_bytree': 0.8, 'learning_rate': 0.01, 'max_depth': 3, 'subsample': 0.8}            1.0             1.0            1.0          0.4
-2   MSFT  {'colsample_bytree': 0.8, 'learning_rate': 0.01, 'max_depth': 3, 'subsample': 0.8}            1.0             1.0            1.0          0.4
-3  GOOGL  {'colsample_bytree': 0.8, 'learning_rate': 0.01, 'max_depth': 3, 'subsample': 0.8}            1.0             1.0            1.0          0.4
-4   AMZN  {'colsample_bytree': 0.8, 'learning_rate': 0.01, 'max_depth': 3, 'subsample': 0.8}            1.0             1.0            1.0          0.4
-5   META  {'colsample_bytree': 0.8, 'learning_rate': 0.01, 'max_depth': 3, 'subsample': 0.8}            1.0             1.0            1.0          0.4
-6   TSLA  {'colsample_bytree': 0.8, 'learning_rate': 0.01, 'max_depth': 3, 'subsample': 0.8}            1.0             1.0            1.0          0.4
-7    AMD  {'colsample_bytree': 0.8, 'learning_rate': 0.01, 'max_depth': 3, 'subsample': 0.8}            1.0             1.0            1.0          0.4
-8   NFLX  {'colsample_bytree': 0.8, 'learning_rate': 0.01, 'max_depth': 3, 'subsample': 0.8}            1.0             1.0            1.0          0.4
-9    QQQ  {'colsample_bytree': 0.8, 'learning_rate': 0.01, 'max_depth': 3, 'subsample': 0.8}            1.0             1.0            1.0          0.4
+  ticker                                                                                                                                                         best_params  best_cv_score  train_accuracy  validation_accuracy  test_accuracy  overfitting_gap  improvement
+0   NVDA  {'colsample_bytree': 0.8, 'learning_rate': 0.03, 'max_depth': 3, 'min_child_weight': 5, 'reg_alpha': 0.0, 'reg_lambda': 1.0, 'subsample': 0.8, 'n_estimators': 65}       0.600000          0.7500                 0.65           0.40           0.3500        -0.20
+1   AAPL  {'colsample_bytree': 0.8, 'learning_rate': 0.05, 'max_depth': 3, 'min_child_weight': 5, 'reg_alpha': 0.0, 'reg_lambda': 1.0, 'subsample': 0.8, 'n_estimators': 35}       0.533333          0.7500                 0.55           0.60           0.1500         0.00
+2   MSFT  {'colsample_bytree': 0.8, 'learning_rate': 0.03, 'max_depth': 3, 'min_child_weight': 5, 'reg_alpha': 0.0, 'reg_lambda': 1.0, 'subsample': 0.8, 'n_estimators': 29}       0.416667          0.8000                 0.50           0.44           0.3600        -0.16
+3  GOOGL   {'colsample_bytree': 0.8, 'learning_rate': 0.03, 'max_depth': 3, 'min_child_weight': 5, 'reg_alpha': 0.0, 'reg_lambda': 1.0, 'subsample': 0.8, 'n_estimators': 4}       0.516667          0.6500                 0.45           0.52           0.1300        -0.08
+4   AMZN  {'colsample_bytree': 0.8, 'learning_rate': 0.03, 'max_depth': 3, 'min_child_weight': 3, 'reg_alpha': 0.1, 'reg_lambda': 1.0, 'subsample': 0.8, 'n_estimators': 12}       0.516667          0.7875                 0.65           0.48           0.3075        -0.12
+5   META   {'colsample_bytree': 0.8, 'learning_rate': 0.03, 'max_depth': 3, 'min_child_weight': 3, 'reg_alpha': 0.0, 'reg_lambda': 1.0, 'subsample': 0.8, 'n_estimators': 7}       0.550000          0.8000                 0.55           0.56           0.2400        -0.04
+6   TSLA  {'colsample_bytree': 0.8, 'learning_rate': 0.03, 'max_depth': 3, 'min_child_weight': 3, 'reg_alpha': 0.0, 'reg_lambda': 1.0, 'subsample': 0.8, 'n_estimators': 27}       0.483333          0.8500                 0.55           0.60           0.2500         0.00
+7    AMD   {'colsample_bytree': 0.8, 'learning_rate': 0.03, 'max_depth': 3, 'min_child_weight': 5, 'reg_alpha': 0.0, 'reg_lambda': 1.0, 'subsample': 0.8, 'n_estimators': 7}       0.600000          0.7750                 0.50           0.60           0.1750         0.00
+8   NFLX   {'colsample_bytree': 0.8, 'learning_rate': 0.03, 'max_depth': 3, 'min_child_weight': 5, 'reg_alpha': 0.1, 'reg_lambda': 1.0, 'subsample': 0.8, 'n_estimators': 2}       0.516667          0.5750                 0.40           0.40           0.1750        -0.20
+9    QQQ  {'colsample_bytree': 0.8, 'learning_rate': 0.03, 'max_depth': 3, 'min_child_weight': 3, 'reg_alpha': 0.0, 'reg_lambda': 1.0, 'subsample': 0.8, 'n_estimators': 85}       0.616667          0.8625                 0.60           0.36           0.5025        -0.24
 
-Average Improvement: +0.4000
-Expected Accuracy: 1.0000 (target: 70%)
+Average Test Accuracy: 0.4960
+Average Overfitting Gap: +0.2640
 
 ✅ Results saved to tuning_results/
 
